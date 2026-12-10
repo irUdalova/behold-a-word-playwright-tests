@@ -16,14 +16,27 @@ def test_user_can_login(login_page: LoginPage, page: Page):
 @pytest.mark.parametrize(
     "email,password,error_text,error_type",
     [
-        ("test-mail@gmail.com", "u7654321", "Invalid login", "global"),
-        ("", "1234567u", "Email is required", "field"),
-        ("test-mail@gmail.com", "", "Password is required", "field"),
-        (
+        pytest.param(
+            "test-mail@gmail.com",
+            "u7654321",
+            "Invalid login",
+            "global",
+            id="wrong_password",
+        ),
+        pytest.param("", "1234567u", "Email is required", "field", id="empty_email"),
+        pytest.param(
+            "test-mail@gmail.com",
+            "",
+            "Password is required",
+            "field",
+            id="empty_password",
+        ),
+        pytest.param(
             "test-mail-no-signed-up@gmail.com",
             "1234567u",
             "There is no user with that email address",
             "global",
+            id="unknown_email",
         ),
     ],
 )

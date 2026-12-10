@@ -22,10 +22,14 @@ def test_user_can_signup(
 @pytest.mark.parametrize(
     "override, error_text",
     [
-        ({"name": ""}, "Name is required"),
-        ({"email": ""}, "Email is required"),
-        ({"password": ""}, "Password is required"),
-        ({"password_confirm": ""}, "Password confirmation is required"),
+        pytest.param({"name": ""}, "Name is required", id="empty_name"),
+        pytest.param({"email": ""}, "Email is required", id="empty_email"),
+        pytest.param({"password": ""}, "Password is required", id="empty_password"),
+        pytest.param(
+            {"password_confirm": ""},
+            "Password confirmation is required",
+            id="empty_password_confirm",
+        ),
     ],
 )
 def test_signup_required_fields(
@@ -44,18 +48,25 @@ def test_signup_required_fields(
 @pytest.mark.parametrize(
     "override, error_text",
     [
-        ({"password_confirm": "u7654321"}, "Passwords must match"),
-        (
+        pytest.param(
+            {"password_confirm": "u7654321"},
+            "Passwords must match",
+            id="passwords_mismatch",
+        ),
+        pytest.param(
             {"password": "12345u", "password_confirm": "12345u"},
             "Password must be at least 8 characters",
+            id="too_short",
         ),
-        (
+        pytest.param(
             {"password": "1234567", "password_confirm": "1234567"},
             "Password must contain at least one letter",
+            id="no_letter",
         ),
-        (
+        pytest.param(
             {"password": "uuuuuuuu", "password_confirm": "uuuuuuuu"},
             "Password must contain at least one number",
+            id="no_number",
         ),
     ],
 )
